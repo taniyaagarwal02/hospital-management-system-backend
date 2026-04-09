@@ -1,5 +1,6 @@
 package org.example.hospital.service;
-
+import org.example.hospital.dto.PatientDTO;
+import org.example.hospital.exception.ResourceNotFoundException;
 import org.example.hospital.model.Patient;
 import org.example.hospital.repository.PatientRepository;
 import org.springframework.stereotype.Service;
@@ -15,7 +16,13 @@ public class PatientService {
         this.patientRepository = patientRepository;
     }
 
-    public Patient addPatient(Patient patient) {
+    public Patient addPatient(PatientDTO dto) {
+
+        Patient patient = new Patient();
+        patient.setName(dto.getName());
+        patient.setAge(dto.getAge());
+        patient.setDisease(dto.getDisease());
+
         return patientRepository.save(patient);
     }
 
@@ -25,15 +32,16 @@ public class PatientService {
 
     public Patient getPatientById(Long id) {
         return patientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Patient not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found with id " + id));
     }
 
-    public Patient updatePatient(Long id, Patient updatedPatient) {
+    public Patient updatePatient(Long id, PatientDTO dto) {
+
         Patient patient = getPatientById(id);
 
-        patient.setName(updatedPatient.getName());
-        patient.setAge(updatedPatient.getAge());
-        patient.setDisease(updatedPatient.getDisease());
+        patient.setName(dto.getName());
+        patient.setAge(dto.getAge());
+        patient.setDisease(dto.getDisease());
 
         return patientRepository.save(patient);
     }
