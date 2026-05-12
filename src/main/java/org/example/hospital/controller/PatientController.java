@@ -5,9 +5,10 @@ import org.example.hospital.dto.PatientDTO;
 import org.example.hospital.model.Patient;
 import org.example.hospital.service.PatientService;
 import org.springframework.web.bind.annotation.*;
-
+import org.example.hospital.document.PatientDocument;
 
 import java.util.List;
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/patients")
 public class PatientController {
@@ -41,5 +42,9 @@ public class PatientController {
     @DeleteMapping("/{id}")
     public String deletePatient(@PathVariable Long id) {
         return patientService.deletePatient(id);
+    }
+    @GetMapping("/search")
+    public List<PatientDocument> searchPatients(@RequestParam String name) {
+        return patientService.searchPatients(name);
     }
 }
